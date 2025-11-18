@@ -87,7 +87,10 @@ export class DependencyManager {
 				`${process.env.HOME}/.local/bin/claude`,
 				`${process.env.HOME}/bin/claude`,
 			];
-
+			
+			if(process.env.CLAUDE_CODE_EXECUTABLE){
+				commonPaths.push(process.env.CLAUDE_CODE_EXECUTABLE)
+			}
 			for (const path of commonPaths) {
 				if (path && existsSync(path)) {
 					this.logger.debug(`Found claude executable at: ${path}`);
