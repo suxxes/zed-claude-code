@@ -100,6 +100,9 @@ export class SessionsManager {
 				cwd: params.cwd || process.cwd(),
 				mcpServers,
 				disallowedTools: [],
+				env:{
+					...process.env
+				},
 				// Route permission requests through our ACP bridge
 				permissionPromptToolName: 'mcp__zcc__permission_request',
 				// Log Claude CLI errors
